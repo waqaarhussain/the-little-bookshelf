@@ -1,0 +1,8 @@
+.DS_Store
+build/
+ios/Resources/
+ios/LittleBookshelf.xcodeproj/xcuserdata/
+dist/books/
+dist/fonts/
+*.ipa
+__pycache__/

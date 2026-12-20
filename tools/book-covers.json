@@ -1,0 +1,62 @@
+{
+  "pip-in-a-pan": {
+    "background": "#F69FBB", "ink": "#451125",
+    "direction": "Pink risograph with a teal pan and ginger kitten",
+    "title": ["Pip in", "a Pan"], "size": 64, "start": 516, "step": 67, "alignment": "left",
+    "art": [0, 0, 420], "shape": "full"
+  },
+  "dot-and-the-moon-rock": {
+    "background": "#102349", "ink": "#FFF39C",
+    "direction": "Midnight space poster with violet rock and lemon typography",
+    "title": ["Dot and the", "Moon Rock"], "size": 51, "start": 518, "step": 54, "alignment": "center",
+    "art": [20, 33, 379], "shape": "rounded"
+  },
+  "finn-and-the-lost-shell": {
+    "background": "#007880", "ink": "#FFFFFF",
+    "direction": "Deep turquoise cover with luminous underwater watercolours",
+    "title": ["Finn and the", "Lost Shell"], "size": 49, "start": 525, "step": 52, "alignment": "center",
+    "art": [0, 0, 420], "shape": "full"
+  },
+  "the-fox-and-the-drum": {
+    "background": "#531766", "ink": "#FFF0BC",
+    "direction": "Plum moonlit paper collage with orange woodland musicians",
+    "title": ["The Fox and", "the Drum"], "size": 48, "start": 524, "step": 53, "alignment": "center",
+    "art": [29, 33, 361], "shape": "arch"
+  },
+  "meg-and-the-kite": {
+    "background": "#9BDAF8", "ink": "#173558",
+    "direction": "Airy sky-blue chalk pastel and a bright red kite",
+    "title": ["Meg and", "the Kite"], "size": 52, "start": 109, "step": 57, "alignment": "left",
+    "art": [0, 175, 420], "shape": "full"
+  },
+  "ben-and-the-bug": {
+    "background": "#FADB39", "ink": "#241D18",
+    "direction": "Lemon-yellow screenprint with a red ladybird",
+    "title": ["Ben and", "the Bug"], "size": 59, "start": 518, "step": 59, "alignment": "left",
+    "art": [0, 0, 420], "shape": "full"
+  },
+  "nia-and-the-duck": {
+    "background": "#CCC5F7", "ink": "#271E57",
+    "direction": "Periwinkle pond watercolour with a white duck",
+    "title": ["Nia and", "the Duck"], "size": 52, "start": 95, "step": 54, "alignment": "center",
+    "art": [29, 151, 361], "shape": "rounded"
+  },
+  "jems-mud-pie": {
+    "background": "#A3E1AA", "ink": "#133B28",
+    "direction": "Mint-green garden block print with hand-stamped textures",
+    "title": ["Jem’s", "Mud Pie"], "size": 57, "start": 520, "step": 57, "alignment": "center",
+    "art": [31, 43, 357], "shape": "rounded"
+  },
+  "a-den-for-ted": {
+    "background": "#A92845", "ink": "#FFF4D8",
+    "direction": "Deep raspberry cover with peach fabric collage and quilt details",
+    "title": ["A Den", "for Ted"], "size": 58, "start": 521, "step": 62, "alignment": "center",
+    "art": [19, 29, 381], "shape": "circle"
+  },
+  "a-bed-for-hedgehog": {
+    "background": "#673719", "ink": "#FFF1C5",
+    "direction": "Rust-orange evening woodcut with a cocoa title band",
+    "title": ["A Bed for", "Hedgehog"], "size": 48, "start": 112, "step": 54, "alignment": "left",
+    "art": [0, 175, 420], "shape": "full"
+  }
+}

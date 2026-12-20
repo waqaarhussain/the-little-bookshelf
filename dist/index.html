@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ff">
+  <meta name="description" content="A family bookshelf for first phonics and illustrated stories.">
+  <title>The Little Bookshelf</title>
+  <link rel="icon" href="book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="catalog.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell top">
+      <a class="brand" href="./"><img src="book.svg" width="43" height="43" alt="">The Little Bookshelf</a>
+      <a class="shelf-link" href="#collections">Collections</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="feature" aria-labelledby="featured-title">
+      <div class="feature-copy">
+        <h1 id="featured-title">Pick a book</h1>
+        <p class="feature-description">Read a story, sound out words, and try a little quiz.</p>
+        <a class="primary read-action" href="#collections">See all books</a>
+      </div>
+      <div class="feature-art" id="featured-books" role="group" aria-label="Featured books"></div>
+    </section>
+    <section class="shelves" id="collections" aria-labelledby="collections-title">
+      <h2 id="collections-title">Collections</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter collections"></div>
+      <div class="shelf-grid" id="shelf-grid"></div>
+    </section>
+    <noscript><p><a href="books/pip-in-a-pan/Pip-in-a-Pan.pdf">Open Pip in a Pan as a PDF</a></p></noscript>
+  </main>
+  <template id="book-card-template">
+    <article class="book-card">
+      <button type="button" class="card-art"><img width="420" height="595" alt="" loading="lazy"></button>
+      <div class="card-info">
+        <p class="card-collection"></p>
+        <h3></h3>
+        <button type="button" class="card-read">Read book</button>
+      </div>
+    </article>
+  </template>
+  <dialog class="reader" id="reader" aria-labelledby="reader-title">
+    <header class="reader-header">
+      <button type="button" id="close-reader" class="secondary">Close</button>
+      <h2 id="reader-title"></h2>
+      <a id="reader-pdf" class="secondary" download>PDF</a>
+    </header>
+    <div class="stage" id="stage">
+      <img id="reader-image" width="839" height="1191" draggable="false" alt="">
+      <section id="reader-quiz" class="reader-quiz" aria-labelledby="quiz-title" hidden></section>
+    </div>
+    <nav class="reader-controls" aria-label="Book pages">
+      <button type="button" id="previous" class="secondary">Back</button>
+      <p id="page-count" aria-live="polite"></p>
+      <button type="button" id="next" class="primary">Next</button>
+    </nav>
+  </dialog>
+</body>
+</html>
