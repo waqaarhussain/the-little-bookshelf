@@ -5,8 +5,7 @@ struct ShelfCatalog: Decodable {
     let collections: [BookCollection]
     let books: [Book]
     static func load() throws -> ShelfCatalog {
-        let url = try resourceURL("catalog.json")
-        return try JSONDecoder().decode(ShelfCatalog.self, from: Data(contentsOf: url))
+        return try JSONDecoder().decode(ShelfCatalog.self, from: resourceData("catalog.json"))
     }
 }
 
@@ -49,21 +48,78 @@ struct Question: Decodable {
     }
 }
 
-enum ResourceError: Error { case missing }
+enum ResourceError: Error { case missing, invalidPack }
+
+/// Immutable, memory-mapped offline book archive. Original book assets remain
+/// byte-for-byte intact; only their transport layout changes.
+private struct BookPack {
+    struct Entry: Decodable {
+        let offset: Int
+        let length: Int
+    }
+    let bytes: Data
+    let index: [String: Entry]
+    let payloadStart: Int
+
+    static let loaded: Result<BookPack, Error> = Result { try BookPack() }
+
+    init() throws {
+        guard let url = Bundle.main.url(forResource: "Bookshelf", withExtension: "pack") else {
+            throw ResourceError.missing
+        }
+        bytes = try Data(contentsOf: url, options: .mappedIfSafe)
+        guard bytes.count >= 16, bytes.prefix(8) == Data("TLBPACK1".utf8) else {
+            throw ResourceError.invalidPack
+        }
+        let headerLength = bytes[8..<16].reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
+        guard headerLength <= UInt64(bytes.count - 16) else { throw ResourceError.invalidPack }
+        payloadStart = 16 + Int(headerLength)
+        index = try JSONDecoder().decode([String: Entry].self, from: bytes.subdata(in: 16..<payloadStart))
+        let payloadLength = bytes.count - payloadStart
+        guard index.values.allSatisfy({ entry in
+            entry.offset >= 0 && entry.length >= 0 &&
+            entry.offset <= payloadLength && entry.length <= payloadLength - entry.offset
+        }) else { throw ResourceError.invalidPack }
+    }
+
+    func data(for name: String) throws -> Data {
+        guard let clean = name.split(separator: "?", maxSplits: 1).first,
+              !clean.contains(".."), let entry = index[String(clean)] else {
+            throw ResourceError.missing
+        }
+        let start = payloadStart + entry.offset
+        return bytes.subdata(in: start..<(start + entry.length))
+    }
+}
+
+func resourceData(_ path: String) throws -> Data {
+    try BookPack.loaded.get().data(for: path)
+}
+
+// PDFs use an ordinary temporary file so native PDFKit and ShareLink behave
+// exactly as before. Pages and catalogue are read directly from the pack.
 func resourceURL(_ path: String) throws -> URL {
-    guard let base = Bundle.main.resourceURL,
-          let clean = path.split(separator: "?", maxSplits: 1).first,
-          !clean.contains("..") else { throw ResourceError.missing }
-    let url = base.appendingPathComponent("Resources").appendingPathComponent(String(clean))
-    guard FileManager.default.fileExists(atPath: url.path) else { throw ResourceError.missing }
+    let data = try resourceData(path)
+    let parts = path.split(separator: "?")[0].split(separator: "/").map(String.init)
+    guard parts.count == 3, parts[0] == "books",
+          parts.last?.lowercased().hasSuffix(".pdf") == true,
+          parts.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }) else {
+        throw ResourceError.missing
+    }
+    let directory = FileManager.default.temporaryDirectory
+        .appendingPathComponent("LittleBookshelf-PDFs", isDirectory: true)
+        .appendingPathComponent(parts[1], isDirectory: true)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    let url = directory.appendingPathComponent(parts[2])
+    try data.write(to: url, options: .atomic)
     return url
 }
 
 struct BookArtwork: View {
     let path: String
     var body: some View {
-        if let url = try? resourceURL(path),
-           let image = UIImage(contentsOfFile: url.path) {
+        if let data = try? resourceData(path),
+           let image = UIImage(data: data) {
             Image(uiImage: image).resizable().aspectRatio(contentMode: .fit)
         } else {
             ZStack {

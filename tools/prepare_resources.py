@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import struct
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,10 +47,25 @@ def main():
             for question, options, correct in book["quiz"]["questions"]:
                 assert question and options and 0 <= correct < len(options)
     if not args.web_only:
-        NATIVE.mkdir(exist_ok=True)
-        for directory in ("books", "fonts"):
-            shutil.copytree(WEB / directory, NATIVE / directory, dirs_exist_ok=True)
-        (NATIVE / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+        # Generate one flat resource pack; avoid transferring hundreds of
+        # nested individual book files through the sideload install service.
+        if NATIVE.exists():
+            shutil.rmtree(NATIVE)
+        NATIVE.mkdir(parents=True)
+        payload = bytearray()
+        index = {}
+        def add(name, content):
+            index[name] = {"offset": len(payload), "length": len(content)}
+            payload.extend(content)
+        add("catalog.json", json.dumps(catalog, ensure_ascii=False, indent=2).encode("utf-8"))
+        for book_file in sorted((WEB / "books").rglob("*")):
+            if book_file.is_file():
+                add(book_file.relative_to(WEB).as_posix(), book_file.read_bytes())
+        header = json.dumps(index, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        (NATIVE / "Bookshelf.pack").write_bytes(b"TLBPACK1" + struct.pack(">Q", len(header)) + header + payload)
+        for file in (WEB / "fonts").iterdir():
+            if file.is_file():
+                shutil.copyfile(file, NATIVE / file.name)
     print(f"Validated {len(ids)} books, {pages} pages, PDFs and quiz data.")
 
 if __name__ == "__main__":
