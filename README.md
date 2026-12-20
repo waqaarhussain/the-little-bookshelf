@@ -6,14 +6,14 @@ The original Little Bookshelf website and a native iPhone/iPad app. The website 
 
 The SwiftUI app uses the original lavender, purple and yellow palette, fonts, book-cover art, featured shelf and collection names. Reading pages are displayed from bundled images, swipe and button navigation work offline, the last page contains the native interactive quiz, and PDFs open in PDFKit with the iOS share sheet. Supports iOS/iPadOS 16 and later.
 
-The stable bundle identifier is `com.waqaar.littlebookshelf`. Version 1.0.0, build 3. The native bundle is flat: book data lives in a single lossless, indexed offline resource pack; fonts and metadata are top-level resources. This reduces installation transfer complexity without changing any book or the native UI.
+The stable bundle identifier is `com.waqaar.littlebookshelf`. Version 1.0.0, build 4. The native bundle is flat: book data lives in a single lossless, indexed offline resource pack; fonts and metadata are top-level resources. This reduces installation transfer complexity without changing any book or the native UI.
 
 ### Build on macOS
 
 1. Clone the repository and run `python3 tools/prepare_resources.py`.
 2. Open `ios/LittleBookshelf.xcodeproj` in Xcode.
 3. For a physical device choose a signing team in Xcode; select a connected iPhone or iPad and build.
-4. For an unsigned ARM64 testing IPA run `bash tools/build_ipa.sh`. The resulting IPA is placed in `build/The-Little-Bookshelf-v1.0.0-build-3.ipa`.
+4. For an unsigned ARM64 testing IPA run `bash tools/build_ipa.sh`. The resulting IPA is placed in `build/The-Little-Bookshelf-v1.0.0-build-4.ipa`.
 5. Sign the unsigned IPA with your own signing tool/Apple account before installing on a device. An unsigned IPA cannot be installed directly on stock iOS.
 
 ### GitHub Actions

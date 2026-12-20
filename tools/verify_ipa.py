@@ -17,7 +17,7 @@ with zipfile.ZipFile(ipa) as z, zipfile.ZipFile(root / "bookshelf-assets.zip") a
     assert plist["CFBundleIdentifier"] == "com.waqaar.littlebookshelf"
     assert plist["CFBundlePackageType"] == "APPL"
     assert plist["CFBundleShortVersionString"] == "1.0.0"
-    assert plist["CFBundleVersion"] == "3"
+    assert plist["CFBundleVersion"] == "4"
     assert "UIApplicationSceneManifest" in plist
     assert plist["CFBundleExecutable"] == "BookshelfNative"
     binary = z.read(prefix + plist["CFBundleExecutable"])

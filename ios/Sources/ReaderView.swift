@@ -31,7 +31,7 @@ struct ReaderView: View {
             .background(Palette.header)
             Divider().overlay(Palette.line)
             if isQuiz, let quiz = book.quiz {
-                ScrollView {
+                ScrollView(showsIndicators: false) {
                     QuizView(quiz: quiz, answers: $answers)
                         .frame(maxWidth: 650)
                         .padding(18)

@@ -21,7 +21,7 @@ struct ShelfView: View {
             ScrollViewReader { scroll in
                 VStack(spacing: 0) {
                     header(narrow: narrow, scroll: scroll)
-                    ScrollView {
+                    ScrollView(showsIndicators: false) {
                         VStack(alignment: .leading, spacing: narrow ? 30 : 42) {
                             feature(narrow: narrow, width: width, scroll: scroll)
                             VStack(alignment: .leading, spacing: 14) {

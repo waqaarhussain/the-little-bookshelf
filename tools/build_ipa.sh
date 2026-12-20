@@ -11,6 +11,6 @@ file "$APP/BookshelfNative" | grep -E 'Mach-O.*arm64'
 rm -rf build/Payload
 mkdir -p build/Payload
 ditto "$APP" build/Payload/BookshelfNative.app
-rm -f build/The-Little-Bookshelf-v1.0.0-build-3.ipa
-(cd build && zip -q -r The-Little-Bookshelf-v1.0.0-build-3.ipa Payload)
-python3 tools/verify_ipa.py build/The-Little-Bookshelf-v1.0.0-build-3.ipa
+rm -f build/The-Little-Bookshelf-v1.0.0-build-4.ipa
+(cd build && zip -q -r The-Little-Bookshelf-v1.0.0-build-4.ipa Payload)
+python3 tools/verify_ipa.py build/The-Little-Bookshelf-v1.0.0-build-4.ipa
