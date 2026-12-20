@@ -6,7 +6,7 @@ The original Little Bookshelf website and a native iPhone/iPad app. The website 
 
 The SwiftUI app uses the original lavender, purple and yellow palette, fonts, book-cover art, featured shelf and collection names. Reading pages are displayed from bundled images, swipe and button navigation work offline, the last page contains the native interactive quiz, and PDFs open in PDFKit with the iOS share sheet. Supports iOS/iPadOS 16 and later.
 
-The stable bundle identifier is `com.waqaar.littlebookshelf`. Version 1.0.0, build 1.
+The stable bundle identifier is `com.waqaar.littlebookshelf`. Version 1.0.0, build 2.
 
 ### Build on macOS
 

@@ -115,3 +115,44 @@ struct ShelfButtonStyle: ButtonStyle {
             .opacity(configuration.isPressed ? 0.75 : 1)
     }
 }
+
+/// Wraps native controls in the same compact rows as the original bookshelf.
+struct WrapLayout: Layout {
+    var spacing: CGFloat = 9
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        arrange(proposal.width ?? .infinity, subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let result = arrange(bounds.width, subviews)
+        for (index, rect) in result.rects.enumerated() {
+            subviews[index].place(at: CGPoint(x: bounds.minX + rect.minX, y: bounds.minY + rect.minY),
+                                  anchor: .topLeading,
+                                  proposal: ProposedViewSize(width: rect.width, height: rect.height))
+        }
+    }
+
+    private func arrange(_ limit: CGFloat, _ subviews: Subviews) -> (size: CGSize, rects: [CGRect]) {
+        var rects: [CGRect] = []
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var usedWidth: CGFloat = 0
+        for subview in subviews {
+            let ideal = subview.sizeThatFits(.unspecified)
+            let width = min(ideal.width, limit)
+            let size = subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
+            if x > 0 && x + size.width > limit {
+                x = 0
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            rects.append(CGRect(x: x, y: y, width: size.width, height: size.height))
+            usedWidth = max(usedWidth, x + size.width)
+            x += size.width + spacing
+            rowHeight = max(rowHeight, size.height)
+        }
+        return (CGSize(width: usedWidth, height: y + rowHeight), rects)
+    }
+}

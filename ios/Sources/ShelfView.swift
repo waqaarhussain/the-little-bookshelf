@@ -161,13 +161,7 @@ struct ShelfView: View {
 
     private var filters: some View {
         let all = [BookCollection(id: "", title: "All books")] + catalog.collections
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 9) { ForEach(all) { filter($0) } }.fixedSize(horizontal: true, vertical: false)
-            VStack(alignment: .leading, spacing: 9) {
-                HStack(spacing: 9) { filter(all[0]); if all.count > 1 { filter(all[1]) } }
-                HStack(spacing: 9) { ForEach(Array(all.dropFirst(2))) { filter($0) } }
-            }
-        }
+        return WrapLayout(spacing: 9) { ForEach(all) { filter($0) } }
         .padding(.bottom, 10)
     }
 

@@ -103,6 +103,7 @@ struct QuizView: View {
                 let question = quiz.questions[index]
                 VStack(alignment: .leading, spacing: 8) {
                     Text(question.text).font(nunito(18, bold: true))
+                    WrapLayout(spacing: 7) {
                     ForEach(question.choices.indices, id: \.self) { choice in
                         let picked = answers[index] == choice
                         let correct = choice == question.correct
@@ -112,13 +113,13 @@ struct QuizView: View {
                                 .multilineTextAlignment(.leading)
                                 .padding(.horizontal, 12)
                                 .frame(minHeight: 44)
-                                .frame(maxWidth: .infinity, alignment: .leading)
                                 .foregroundColor(picked ? (correct ? Color(hex: 0x225d3a) : Color(hex: 0x735122)) : Color(hex: 0x422865))
                                 .background(picked ? (correct ? Color(hex: 0xdcefe3) : Color(hex: 0xffecce)) : Palette.reader)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(picked ? .isSelected : [])
+                    }
                     }
                     if let chosen = answers[index] {
                         Text(chosen == question.correct ? "That’s right!" : "Try again.")
@@ -129,11 +130,10 @@ struct QuizView: View {
             }
             Text("Sound it out").font(nunito(23, bold: true, relativeTo: .title2))
                 .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 68), spacing: 9)], alignment: .leading, spacing: 9) {
+            WrapLayout(spacing: 9) {
                 ForEach(quiz.words, id: \.self) { word in
                     Text(word).font(nunito(20, bold: true))
                         .padding(.vertical, 5).padding(.horizontal, 12)
-                        .frame(maxWidth: .infinity)
                         .background(Color(hex: 0xe6f1e9), in: RoundedRectangle(cornerRadius: 10))
                 }
             }

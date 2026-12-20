@@ -14,6 +14,8 @@ with zipfile.ZipFile(ipa) as z:
     assert plist["CFBundleIdentifier"] == "com.waqaar.littlebookshelf"
     assert plist["CFBundlePackageType"] == "APPL"
     assert plist["CFBundleShortVersionString"] == "1.0.0"
+    assert plist["CFBundleVersion"] == "2"
+    assert "UIApplicationSceneManifest" in plist
     binary = z.read(prefix + plist["CFBundleExecutable"])
     assert binary[:4] == bytes.fromhex("cffaedfe"), "Expected 64-bit Mach-O"
     assert int.from_bytes(binary[4:8], "little") == 0x100000c, "Expected ARM64 device code"
